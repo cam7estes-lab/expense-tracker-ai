@@ -13,9 +13,9 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts'
-import { TrendingUp, CreditCard, Calendar, Tag } from 'lucide-react'
+import { TrendingUp, CreditCard, Calendar, Tag, Download } from 'lucide-react'
 import { Expense, CATEGORY_COLORS, Category } from '@/lib/types'
-import { formatCurrency, getMonthlyTotal, getCategoryTotals } from '@/lib/utils'
+import { formatCurrency, getMonthlyTotal, getCategoryTotals, exportToCSV } from '@/lib/utils'
 import { format, parseISO, subMonths, startOfMonth, endOfMonth, isWithinInterval } from 'date-fns'
 
 interface Props {
@@ -84,6 +84,18 @@ export function Dashboard({ expenses }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
+      {/* Export button */}
+      <div className="flex justify-end">
+        <button
+          onClick={() => exportToCSV(expenses)}
+          disabled={expenses.length === 0}
+          className="flex items-center gap-2 rounded-xl bg-white border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <Download className="h-4 w-4" />
+          Export Data
+        </button>
+      </div>
+
       {/* Summary cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <SummaryCard

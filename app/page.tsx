@@ -1,12 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, BarChart2, List, Wallet } from 'lucide-react'
+import { Plus, BarChart2, List, Wallet, Download } from 'lucide-react'
 import { useExpenses } from '@/hooks/useExpenses'
 import { Dashboard } from '@/components/Dashboard'
 import { ExpenseList } from '@/components/ExpenseList'
 import { ExpenseForm } from '@/components/ExpenseForm'
 import { Modal } from '@/components/ui/Modal'
+import { ExportModal } from '@/components/ExportModal'
 
 type Tab = 'dashboard' | 'expenses'
 
@@ -14,6 +15,7 @@ export default function Home() {
   const { expenses, loaded, addExpense, updateExpense, deleteExpense } = useExpenses()
   const [tab, setTab] = useState<Tab>('dashboard')
   const [addOpen, setAddOpen] = useState(false)
+  const [exportOpen, setExportOpen] = useState(false)
 
   if (!loaded) {
     return (
@@ -58,13 +60,22 @@ export default function Home() {
             ))}
           </nav>
 
-          <button
-            onClick={() => setAddOpen(true)}
-            className="flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-700 transition-colors shadow-sm"
-          >
-            <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">Add</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setExportOpen(true)}
+              className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors shadow-sm"
+            >
+              <Download className="h-4 w-4" />
+              <span className="hidden sm:inline">Export</span>
+            </button>
+            <button
+              onClick={() => setAddOpen(true)}
+              className="flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-700 transition-colors shadow-sm"
+            >
+              <Plus className="h-4 w-4" />
+              <span className="hidden sm:inline">Add</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -81,6 +92,8 @@ export default function Home() {
           />
         )}
       </main>
+
+      <ExportModal expenses={expenses} open={exportOpen} onClose={() => setExportOpen(false)} />
 
       {/* Add modal */}
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add Expense">
